@@ -1,0 +1,213 @@
+/ {
+
+	cam_ircut0: cam_ircut {
+		status = "okay";
+		compatible = "rockchip,ircut";
+		// ircut-open-gpios = <&gpio4 RK_PA6 GPIO_ACTIVE_HIGH>;
+		// ircut-close-gpios  = <&gpio4 RK_PA7 GPIO_ACTIVE_HIGH>;
+		rockchip,camera-module-index = <0>;
+		rockchip,camera-module-facing = "back";
+	};
+
+	vcc_camera: vcc-camera-regulator {
+		compatible = "regulator-fixed";
+		gpio = <&gpio4 RK_PB0 GPIO_ACTIVE_HIGH>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&camera_pwr>;
+		regulator-name = "vcc_camera";
+		enable-active-high;
+		regulator-always-on;
+		regulator-boot-on;
+	};
+
+	vcc_camera_pin5: vcc-camera-pin5 {
+		compatible = "regulator-fixed";
+		gpio = <&gpio4 RK_PB1 GPIO_ACTIVE_HIGH>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&camera_pin5>;
+		regulator-name = "cam_pin5";
+		enable-active-high;
+		regulator-always-on;
+		regulator-boot-on;
+	};
+
+	vcc_camera_pin6: vcc-camera-pin6 {
+		compatible = "regulator-fixed";
+		gpio = <&gpio4 RK_PA7 GPIO_ACTIVE_HIGH>;
+		regulator-name = "cam_pin6";
+		enable-active-high;
+		regulator-always-on;
+		regulator-boot-on;
+	};
+
+	ext_cam_clk: external-camera0-clock {
+		compatible = "fixed-clock";
+		#clock-cells = <0>;
+		clock-frequency = <24000000>;
+		clock-output-names = "ext_cam_clk";
+	};
+
+	ext_cam_25m_clk: external-camera-25m-clock {
+		compatible = "fixed-clock";
+		clock-frequency = <25000000>;
+		clock-output-names = "ext_cam_25m_clk";
+		#clock-cells = <0>;
+	};
+
+	ext_cam_37m_clk: external-camera-37m-clock {
+		compatible = "fixed-clock";
+		#clock-cells = <0>;
+		clock-frequency = <37125000>;
+		clock-output-names = "ext_cam_37m_clk";
+	};
+
+};
+
+&pinctrl {
+	cam {
+		camera_pwr: camera-pwr {
+			rockchip,pins =
+				/* camera power en */
+				<4 RK_PB0 RK_FUNC_GPIO &pcfg_pull_none>;
+		};
+
+		camera_pin5: camera-rst {
+			rockchip,pins =
+				/* camera power en */
+				<4 RK_PB1 RK_FUNC_GPIO &pcfg_pull_none>;
+		};
+
+	};
+
+};
+
+&i2c2m1_xfer {
+	rockchip,pins =
+		/* i2c2_sclm1 */
+		<4 RK_PB5 1 &pcfg_pull_up_smt>,
+		/* i2c2_sdam1 */
+		<4 RK_PB4 1 &pcfg_pull_up_smt>;
+};
+
+&i2c2 {
+	status = "okay";
+    pinctrl-0 = <&i2c2m1_xfer>;
+
+	ov5647: ov5647@36 {
+		compatible = "ovti,ov5647";
+		status = "okay";
+		reg = <0x36>;
+		clocks = <&ext_cam_25m_clk>;
+		clock-names = "xvclk";
+		
+		// pwdn-gpios = <&gpio4 RK_PB1 GPIO_ACTIVE_HIGH>;
+		// power-domains = <&power RK3568_PD_VI>;
+		avdd-supply = <&vcc_camera>;
+
+		rockchip,camera-module-index = <0>;
+		rockchip,camera-module-facing = "back";
+		rockchip,camera-module-name = "default";
+		rockchip,camera-module-lens-name = "default";
+		port {
+			ov5647_out: endpoint {
+				remote-endpoint = <&dphy0_in_ov5647>;
+				data-lanes = <1 2>;
+			};
+		};
+	};
+
+	imx415_0: imx415@37 {
+		compatible = "sony,imx415";
+		reg = <0x37>;
+		clocks = <&ext_cam_37m_clk>;
+		clock-names = "xvclk";
+		
+		power-domains = <&power RK3568_PD_VI>;
+		avdd-supply = <&vcc_camera>;
+		
+		rockchip,camera-module-index = <0>;
+		rockchip,camera-module-facing = "back";
+		rockchip,camera-module-name = "CMK-OT1607-FV1";
+		rockchip,camera-module-lens-name = "M12-40IRC-4MP-F16";
+		lens-focus = <&cam_ircut0>;
+		port {
+			imx415_out0: endpoint {
+				remote-endpoint = <&mipi_in_ucam0>;
+				data-lanes = <1 2 3 4>;
+			};
+		};
+	};
+};
+
+&csi2_dphy0 {
+    status = "okay";
+
+    ports {
+        #address-cells = <1>;
+        #size-cells = <0>;
+
+        port@0 {
+            reg = <0>;
+            #address-cells = <1>;
+            #size-cells = <0>;
+
+            mipi_in_ucam0: endpoint@1 {
+                reg = <1>;
+                remote-endpoint = <&imx415_out0>;
+                data-lanes = <1 2 3 4>;
+            };
+
+			dphy0_in_ov5647: endpoint@2 {
+				reg = <2>;
+				remote-endpoint = <&ov5647_out>;
+				data-lanes = <1 2>;
+			};
+
+        };
+
+        port@1 {
+            reg = <1>;
+            #address-cells = <1>;
+            #size-cells = <0>;
+
+            csidphy_out: endpoint@1 {
+                reg = <1>;
+                remote-endpoint = <&isp0_in>;
+            };
+        };
+    };
+};
+
+&csi2_dphy_hw {
+    status = "okay";
+};
+
+&rkisp {
+	status = "okay";
+};
+
+&rkisp_mmu {
+	status = "okay";
+};
+
+&rkisp_vir0 {
+	status = "okay";
+
+	port {
+		#address-cells = <1>;
+		#size-cells = <0>;
+
+		isp0_in: endpoint@0 {
+			reg = <0>;
+			remote-endpoint = <&csidphy_out>;
+		};
+	};
+};
+
+&rkcif {
+	status = "okay";
+};
+
+&rkcif_mmu {
+	status = "okay";
+};

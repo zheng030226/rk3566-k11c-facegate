@@ -1,0 +1,193 @@
+/ {
+	leds: leds {
+		compatible = "gpio-leds";
+		work_led: work {
+			label = "work-led";
+			gpios = <&gpio0 RK_PD5 GPIO_ACTIVE_HIGH>;
+			linux,default-trigger = "heartbeat";
+		};
+
+		fan: fan {
+			label = "fan";
+			gpios = <&gpio0 RK_PD6 GPIO_ACTIVE_HIGH>;
+			default-state = "on";
+		};
+	};
+};
+
+&i2c3 {
+	status = "okay";
+	pinctrl-names = "default";
+	pinctrl-0 = <&i2c3m0_xfer>;
+};
+
+&uart3 {
+	status = "disabled";
+	pinctrl-names = "default";
+	pinctrl-0 = <&uart3m0_xfer>;
+};
+
+&uart7 {
+	status = "okay";
+	pinctrl-names = "default";
+	pinctrl-0 = <&uart7m2_xfer>;
+};
+
+&uart9 {
+	status = "okay";
+	pinctrl-names = "default";
+	pinctrl-0 = <&uart9m2_xfer>;
+};
+
+&pwm7 {
+	status = "okay";
+	pinctrl-0 = <&pwm7_pins>;
+};
+
+&leds {
+
+	// gpio3c1 {
+	// 	label = "gpio3c1";
+	// 	gpios = <&gpio3 RK_PC1 GPIO_ACTIVE_HIGH>;
+	// 	default-state = "off";
+	// };
+
+	// gpio0a0 {
+	// 	label = "gpio0a0";
+	// 	gpios = <&gpio0 RK_PA0 GPIO_ACTIVE_HIGH>;
+	// 	default-state = "off";
+	// };
+
+	// gpio0c6 {
+	// 	label = "gpio0c6";
+	// 	gpios = <&gpio0 RK_PC6 GPIO_ACTIVE_HIGH>;
+	// 	default-state = "off";
+	// };
+
+	// gpio1a0 {
+	// 	label = "gpio1a0";
+	// 	gpios = <&gpio1 RK_PA0 GPIO_ACTIVE_HIGH>;
+	// 	default-state = "on";
+	// };
+
+	// gpio1a1 {
+	// 	label = "gpio1a1";
+	// 	gpios = <&gpio1 RK_PA1 GPIO_ACTIVE_HIGH>;
+	// 	default-state = "on";
+	// };
+
+	//gpio3c6 {
+	//	label = "gpio3c6";
+	//	gpios = <&gpio3 RK_PC6 GPIO_ACTIVE_HIGH>;
+	//	default-state = "off";
+	//};
+
+	//gpio3c7 {
+	//	label = "gpio3c7";
+	//	gpios = <&gpio3 RK_PC7 GPIO_ACTIVE_HIGH>;
+	//	default-state = "off";
+	//};
+
+	gpio3d0 {
+		label = "gpio3d0";
+		gpios = <&gpio3 RK_PD0 GPIO_ACTIVE_HIGH>;
+		default-state = "off";
+	};
+
+	gpio3d1 {
+		label = "gpio3d1";
+		gpios = <&gpio3 RK_PD1 GPIO_ACTIVE_HIGH>;
+		default-state = "off";
+	};
+
+	gpio3d2 {
+		label = "gpio3d2";
+		gpios = <&gpio3 RK_PD2 GPIO_ACTIVE_HIGH>;
+		default-state = "off";
+	};
+
+	gpio3d3 {
+		label = "gpio3d3";
+		gpios = <&gpio3 RK_PD3 GPIO_ACTIVE_HIGH>;
+		default-state = "off";
+	};
+	
+	gpio3d4 {
+		label = "gpio3d4";
+		gpios = <&gpio3 RK_PD4 GPIO_ACTIVE_HIGH>;
+		default-state = "off";
+	};
+	
+	gpio3d5 {
+		label = "gpio3d5";
+		gpios = <&gpio3 RK_PD5 GPIO_ACTIVE_HIGH>;
+		default-state = "off";
+	};
+
+	gpio3d6 {
+		label = "gpio3d6";
+		gpios = <&gpio3 RK_PD6 GPIO_ACTIVE_HIGH>;
+		default-state = "off";
+	};
+
+	gpio3d7 {
+		label = "gpio3d7";
+		gpios = <&gpio3 RK_PD7 GPIO_ACTIVE_HIGH>;
+		default-state = "off";
+	};
+
+	gpio4a0 {
+		label = "gpio4a0";
+		gpios = <&gpio4 RK_PA0 GPIO_ACTIVE_HIGH>;
+		default-state = "off";
+	};
+
+	gpio4a1 {
+		label = "gpio4a1";
+		gpios = <&gpio4 RK_PA1 GPIO_ACTIVE_HIGH>;
+		default-state = "off";
+	};
+
+	// gpio4a2 {
+	// 	label = "gpio4a2";
+	// 	gpios = <&gpio4 RK_PA2 GPIO_ACTIVE_HIGH>;
+	// 	default-state = "off";
+	// };
+
+	// gpio4a3 {
+	// 	label = "gpio4a3";
+	// 	gpios = <&gpio4 RK_PA3 GPIO_ACTIVE_HIGH>;
+	// 	default-state = "off";
+	// };
+
+	// gpio4a4 {
+	// 	label = "gpio4a4";
+	// 	gpios = <&gpio4 RK_PA4 GPIO_ACTIVE_HIGH>;
+	// 	default-state = "off";
+	// };
+
+	// gpio4a5 {
+	// 	label = "gpio4a5";
+	// 	gpios = <&gpio4 RK_PA5 GPIO_ACTIVE_HIGH>;
+	// 	default-state = "off";
+	// };
+
+};
+
+/ {
+	k11c_pir_screen: k11c-pir-screen {
+		compatible = "kickpi,k11c-pir-screen";
+		pir-gpios = <&gpio3 RK_PC6 GPIO_ACTIVE_HIGH>;
+		backlight = <&backlight>;
+		timeout-sec = <10>;
+		status = "okay";
+	};
+};
+
+/ {
+	k11c_servo: k11c-servo {
+		compatible = "kickpi,k11c-servo";
+		pwms = <&pwm7 0 20000000 0>;
+		status = "okay";
+	};
+};

@@ -1,0 +1,28 @@
+﻿# Firmware & large binary artifacts
+*.img
+*.zip
+*.tar.gz
+*.apk
+*.nv12
+*.pftrace
+
+# Linux kernel module build outputs
+*.o
+*.ko
+*.mod*
+*.cmd
+*.order
+*.symvers
+.tmp_versions/
+
+# Android Studio / Gradle
+.gradle/
+.idea/
+.cxx/
+build/
+local.properties
+*.iml
+
+# Raw huge logs
+stress_logcat*.txt
+stress_dmesg*.txt

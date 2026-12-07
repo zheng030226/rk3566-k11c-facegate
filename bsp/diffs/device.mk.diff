@@ -1,0 +1,11 @@
+--- /home/ecs-user/work/day23_ota/device.mk.bak	2026-12-07 14:34:08.138407338 +0800
++++ /home/ecs-user/work/5075961650_/rk-android13.0-2026082402/rk-android13.0-2026082402/device/rockchip/rk356x/device.mk	2026-12-07 14:34:08.142407493 +0800
+@@ -56,7 +56,7 @@
+ PRODUCT_COPY_FILES += vendor/rockchip/common/phone/etc/apns-full-conf.xml:system/etc/apns-conf.xml
+ PRODUCT_COPY_FILES += vendor/rockchip/common/phone/etc/spn-conf.xml:system/etc/spn-conf.xml
+ PRODUCT_PROPERTY_OVERRIDES += \
+-    ro.product.ota.host = 192.168.1.1:8888 \
++    ro.product.ota.host = 192.168.3.32:8088 \
+     ro.vendor.sdkversion = $(CURRENT_SDK_VERSION) \
+     vendor.gralloc.disable_afbc = 0
+ 

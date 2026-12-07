@@ -1,0 +1,7 @@
+﻿Date: 2026-12-07
+Device_IP: 192.168.3.76
+PC_HTTP_Server: http://192.168.3.32:8088
+Base_Display_ID: rk3566_t-userdebug 13 TQ3C.230805.001.B2 eng.ecs-us.20261123.172219 release-keys
+OTA_Cert: testkey.x509.pem
+FaceDB_File: /data/data/com.k11c.facegate/files/k11c_face_db.json (8.0K)
+FaceDB_SHA256: 8cb5a825c33cd7a0c32a73b5b2b8b60d21272d0e19e3d0e80da07c289a6f5b66

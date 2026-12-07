@@ -1,0 +1,12 @@
+﻿=== THERMAL ===
+/sys/class/thermal/thermal_zone0/type:soc-thermal
+/sys/class/thermal/thermal_zone1/type:gpu-thermal
+/sys/class/thermal/thermal_zone0/temp:57777
+/sys/class/thermal/thermal_zone1/temp:55000
+=== CPU_FREQ ===
+1800000
+=== APP_MEM ===
+  Native Heap    42206    42084        0        0    45348    51068     2379     4246
+  Dalvik Heap     5791     5404        0        0    14476    10393     5197     5196
+         Native Heap:    42084                          45348
+           TOTAL PSS:   111130            TOTAL RSS:   243956      TOTAL SWAP (KB):        0

@@ -1,0 +1,5 @@
+# Allow normal Android Apps (Day 15 Face Access App) and shell to control /dev/k11c_servo via ioctl
+allow untrusted_app_all k11c_servo_device:chr_file { open read write ioctl getattr };
+allow priv_app k11c_servo_device:chr_file { open read write ioctl getattr };
+allow system_app k11c_servo_device:chr_file { open read write ioctl getattr };
+allow shell k11c_servo_device:chr_file { open read write ioctl getattr };

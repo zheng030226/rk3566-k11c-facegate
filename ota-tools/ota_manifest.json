@@ -1,0 +1,17 @@
+﻿{
+  "product": "rk3566_t",
+  "server": "http://192.168.3.32:8088",
+  "full_v1_0": {
+    "version": "TQ3C.K11C.V1.0",
+    "file": "ota_full_v1.0.zip",
+    "size": 734590566,
+    "sha256": "b2587d121b2a3c3b1325b7d3446894bac40b4d6d399d751febcfd81955f31800"
+  },
+  "diff_v1_1": {
+    "from_version": "TQ3C.K11C.V1.0",
+    "version": "TQ3C.K11C.V1.1",
+    "file": "ota_diff_v1.0_to_v1.1.zip",
+    "size": 12196885,
+    "sha256": "4dc1643eca9722591af78fdd7169f19caa67d44d0a608bb4f9a09a6b91bca964"
+  }
+}

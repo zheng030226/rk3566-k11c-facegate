@@ -1,0 +1,33 @@
+﻿============================================================
+K11C 智能人脸门禁 Day 27 全链路稳定性压测审计报告
+============================================================
+测试时长      : 511 秒 (采样 23 次)
+固件与安全域  : TQ3C.K11C.V1.1 | SELinux: Enforcing | Zone0: soc-thermal
+
+[1. 热稳态与算力]
+- 峰值温度     : 65.6 °C  (红线 < 75°C)
+- CPU 最低主频 : 1800 MHz (红线 1800 MHz 无降频)
+
+[2. 内存与句柄防泄漏]
+- App PSS      : 初始 29.8 MB -> 结束 102.8 MB (峰值 105.3 MB, 差值 73 MB)
+- Open FDs     : 初始 68 -> 结束 152 (差值 84)
+- Max SWAP     : 0 KB (红线 0 KB)
+
+[3. 内核 / 安全 / 崩溃零异常审计]
+- dmesg avc:denied  : 1403 条
+- logcat avc:denied : 2415 条
+- Kernel Oops/Trace : 0 条
+- App FATAL / ANR   : 0 条
+
+[4. 业务与硬件联动统计]
+- K11C_GATE 关键日志 : 277 条
+- K11C_SERVO_JNI 动作: 81 条
+- PIR IRQ (Before)  : 116:        488          0          0          0  rockchip_gpio_irq  22 Edge      k11c_pir_screen
+- PIR IRQ (After)   : 116:        596          0          0          0  rockchip_gpio_irq  22 Edge      k11c_pir_screen
+
+[5. 数据完整性]
+- FaceDB 一致性     : True
+- SHA-256 (After)   : 8cb5a825c33cd7a0c32a73b5b2b8b60d21272d0e19e3d0e80da07c289a6f5b66  /data/data/com.k11c.facegate/files/k11c_face_db.json
+
+归档目录: D:\k11c_firmware\day27_stress_test
+============================================================
