@@ -26,3 +26,6 @@ local.properties
 # Raw huge logs
 stress_logcat*.txt
 stress_dmesg*.txt
+
+# Keep BSP build config files
+!bsp/build/
